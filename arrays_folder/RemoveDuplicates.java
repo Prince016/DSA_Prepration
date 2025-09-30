@@ -1,3 +1,5 @@
+package arrays_folder;
+
 import java.util.HashSet;
 
 public class RemoveDuplicates {
