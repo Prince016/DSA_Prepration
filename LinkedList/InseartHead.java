@@ -37,15 +37,15 @@ public class InseartHead {
 
     //    -------------<Delete the last node > ---------------
     public ListNode deleteLastNOde(ListNode head) {
-         if(head==null){
-             return null;
-         }
+        if (head == null) {
+            return null;
+        }
 
-         ListNode current = head;
-         while(current.next.next!=null){
-             current=current.next;
-         }
-         current.next=null;
+        ListNode current = head;
+        while (current.next.next != null) {
+            current = current.next;
+        }
+        current.next = null;
 
         return head;
     }
@@ -66,10 +66,10 @@ public class InseartHead {
     }
 
 
-    //    -------------------------------
+    //    -------------< Remove the elment that is equal to the val > ------------------
     public ListNode removeElements(ListNode head, int val) {
-        ListNode newNode= new ListNode(0);
-        newNode.next=head;
+        ListNode newNode = new ListNode(0);
+        newNode.next = head;
         ListNode current = newNode;
 
         while (current.next != null) {
@@ -82,6 +82,94 @@ public class InseartHead {
         return head;
     }
 
+    //   -------------------< Printing the list in the reverse order >-----------------
+    public ListNode reverseList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+//        -----< iterative approach >---------
+//        ListNode previous = head;
+//        ListNode current = head.next;
+//        while (current != null) {
+//            ListNode nextNode = current.next;
+//            current.next = previous;
+//
+//            previous = current;
+//            current = nextNode;
+//        }
+//        head.next = null;
+//        head = previous;
+//
+//        return head;
+
+
+//        ----------> Recurrsive Approach <---------------
+        ListNode newNode = reverseList(head.next);
+        head.next.next = head;
+        head.next = null;
+
+        return newNode;
+    }
+
+
+    //    -----------< Find the middle element of the List >-------------
+    public ListNode findMiddle(ListNode head) {
+
+        if (head == null || head.next == null) {
+            return head;
+        }
+        ListNode fastPtr = head;
+        ListNode slowPtr = head;
+        while (fastPtr.next != null && fastPtr.next.next != null) {
+            fastPtr = fastPtr.next.next;
+            slowPtr = slowPtr.next;
+        }
+
+        return slowPtr;
+    }
+
+    //    -----------> Check the List is Palindrome or not <--------------------
+    public boolean isPalindrome(ListNode head) {
+        if (head == null || head.next == null) {
+            return true;
+        }
+        ListNode middle = findMiddle(head);
+        ListNode secondList = reverseList(middle.next);
+
+        ListNode current = head;
+        while (secondList != null) {
+            if (current.val != secondList.val) {
+                return false;
+            }
+            current = current.next;
+            secondList = secondList.next;
+        }
+        return true;
+    }
+
+    //    -----------> Check the List is Palindrome or not <--------------------
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        if (headA == null || headB == null) {
+            return null;
+        }
+        ListNode first = headA;
+        ListNode second = headB;
+        while (first != second) {
+            first = first.next;
+            second = second.next;
+
+            if (first == second) {
+                return first;
+            }
+            if (first == null) {
+                first = headB;
+            }
+            if (second == null) {
+                second = headA;
+            }
+        }
+        return first;
+    }
 
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
@@ -96,11 +184,8 @@ public class InseartHead {
     public static void main(String[] args) {
         InseartHead dlObj = new InseartHead();
 
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 6);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 5);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 4);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 6);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
 
@@ -129,9 +214,32 @@ public class InseartHead {
 
         //---------------< Delete the last node  >----------------------
 //         [1,2,6,3,4,5,6]
-        dlObj.head1 = dlObj.deleteLastNOde(dlObj.head1);
-        System.out.println("After deleting Last NOde :");
-        dlObj.printList(dlObj.head1);
+//        dlObj.head1 = dlObj.deleteLastNOde(dlObj.head1);
+//        System.out.println("After deleting Last NOde :");
+//        dlObj.printList(dlObj.head1);
+
+
+        //---------------< Reverse the List  >----------------------
+//         [1,2,3,4,5]
+//        dlObj.head1 = dlObj.reverseList(dlObj.head1);
+//        System.out.println("After reversing the list :");
+//        dlObj.printList(dlObj.head1);
+//
+//
+// ---------------< Find middle element of the List  >----------------------
+//         [1,2,3,4,5]
+//        dlObj.head1 = dlObj.reverseList(dlObj.head1);
+//        System.out.println("Middle Element :" + dlObj.findMiddle(dlObj.head1).val);
+
+
+//        ---------------< Check teh String is Palindrom or not <-----------------
+//        [1,2,2,1]
+        System.out.println("Result -> " + dlObj.isPalindrome(dlObj.head1));
+
+
+        //        ---------------< Intersection of the two list <-----------------
+//        [1,2,2,1]
+        System.out.println("Result -> " + dlObj.get(dlObj.head1));
 
 
     }
