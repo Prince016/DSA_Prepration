@@ -239,7 +239,7 @@ public class InseartHead {
 
         //        ---------------< Intersection of the two list <-----------------
 //        [1,2,2,1]
-        System.out.println("Result -> " + dlObj.get(dlObj.head1));
+//        System.out.println("Result -> " + dlObj.getIntersectionNode(dlObj.head1));
 
 
     }
