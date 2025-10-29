@@ -2,6 +2,7 @@ package LinkedList;
 
 public class InseartHead {
     public ListNode head1;
+    public ListNode head2;
 
     public class ListNode {
         int val;
@@ -171,6 +172,31 @@ public class InseartHead {
         return first;
     }
 
+    //    -------------> Add two numbers <---------------
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode newNode = new ListNode(0);
+        ListNode current = newNode;
+        int carry = 0, total = 0;
+
+//        while(l1!=null || l2!=null || carry!=0){
+        while (l1 != null || l2 != null) {
+            total = carry;
+            if (l1 != null) {
+                total += l1.val;
+                l1 = l1.next;
+            }
+            if (l2 != null) {
+                total += l2.val;
+                l2 = l2.next;
+            }
+            int r = total % 10;
+            carry = total / 10;
+            newNode.next = new ListNode(r);
+            newNode = newNode.next;
+        }
+        return current.next;
+    }
+
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
         ListNode curr = head;
@@ -184,13 +210,21 @@ public class InseartHead {
     public static void main(String[] args) {
         InseartHead dlObj = new InseartHead();
 
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 4);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
 
-        System.out.println("Original List:");
+        System.out.println("Original List of Head 1:");
         dlObj.printList(dlObj.head1);
+
+//        ---------> Second List <------------------------
+        dlObj.head2 = dlObj.insertAtHead(dlObj.head2, 4);
+        dlObj.head2 = dlObj.insertAtHead(dlObj.head2, 6);
+        dlObj.head2 = dlObj.insertAtHead(dlObj.head2, 5);
+
+        System.out.println("Original List of Head 2:");
+        dlObj.printList(dlObj.head2);
+
 
 //        ------< removeNthFromEnd >------------
 //        [1,2,3,4,5]
@@ -234,13 +268,17 @@ public class InseartHead {
 
 //        ---------------< Check teh String is Palindrom or not <-----------------
 //        [1,2,2,1]
-        System.out.println("Result -> " + dlObj.isPalindrome(dlObj.head1));
+//        System.out.println("Result -> " + dlObj.isPalindrome(dlObj.head1));
 
 
         //        ---------------< Intersection of the two list <-----------------
 //        [1,2,2,1]
 //        System.out.println("Result -> " + dlObj.getIntersectionNode(dlObj.head1));
 
-
+//        -----------< Adding of two numbers >---------------
+//        [2,4,3]  , [5,6,4]
+        dlObj.head1 = dlObj.addTwoNumbers(dlObj.head1, dlObj.head2);
+        System.out.println("After Adding numbers of  the two list :");
+        dlObj.printList(dlObj.head1);
     }
 }
