@@ -197,6 +197,21 @@ public class InseartHead {
         return current.next;
     }
 
+    //    -------------> detect a cycle <---------------
+    public boolean hasCycle(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while (fast.next != null && fast.next.next != null) {
+            if (fast.val == slow.val) {
+                return true;
+            }
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+        return false;
+    }
+
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
         ListNode curr = head;
@@ -277,8 +292,14 @@ public class InseartHead {
 
 //        -----------< Adding of two numbers >---------------
 //        [2,4,3]  , [5,6,4]
-        dlObj.head1 = dlObj.addTwoNumbers(dlObj.head1, dlObj.head2);
-        System.out.println("After Adding numbers of  the two list :");
-        dlObj.printList(dlObj.head1);
+//        dlObj.head1 = dlObj.addTwoNumbers(dlObj.head1, dlObj.head2);
+//        System.out.println("After Adding numbers of  the two list :");
+//        dlObj.printList(dlObj.head1);
+
+
+        //        ---------------< Detect a cycle <-----------------
+//        [3,2,0,-4], pos = 1
+        System.out.println("Result -> " + dlObj.hasCycle(dlObj.head1));
+
     }
 }
