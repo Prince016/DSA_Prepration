@@ -31,9 +31,26 @@ public class InseartHead {
 
     //    -------------<Remove the Nth node from the last > ---------------
     public ListNode removeNthFromEnd(ListNode head, int n) {
+        if (head.next == null) {
+            return null;
+        }
+        ListNode dummy = new ListNode(0, head);
 
+        ListNode slow = dummy;
+        ListNode fast = dummy;
 
-        return head;
+        for (int i = 0; i <= n; i++) {
+            fast = fast.next;
+        }
+
+        while (fast != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        slow.next = slow.next.next;
+    // ---------- if we wanted to delete the first node we need to change the head so instead of this we can write like below
+        return dummy.next;
     }
 
     //    -------------<Delete the last node > ---------------
@@ -225,9 +242,11 @@ public class InseartHead {
     public static void main(String[] args) {
         InseartHead dlObj = new InseartHead();
 
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 5);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 4);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
 
         System.out.println("Original List of Head 1:");
         dlObj.printList(dlObj.head1);
@@ -237,15 +256,15 @@ public class InseartHead {
         dlObj.head2 = dlObj.insertAtHead(dlObj.head2, 6);
         dlObj.head2 = dlObj.insertAtHead(dlObj.head2, 5);
 
-        System.out.println("Original List of Head 2:");
-        dlObj.printList(dlObj.head2);
+//        System.out.println("Original List of Head 2:");
+//        dlObj.printList(dlObj.head2);
 
 
 //        ------< removeNthFromEnd >------------
 //        [1,2,3,4,5]
-//        dlObj.head1 = dlObj.removeNthFromEnd(dlObj.head1, 2);
-//        System.out.println("After Removing from Nth from End:");
-//        dlObj.printList(dlObj.head1);
+        dlObj.head1 = dlObj.removeNthFromEnd(dlObj.head1, 2);
+        System.out.println("After Removing from Nth from End:");
+        dlObj.printList(dlObj.head1);
 
 
         //---------------< Remove the duplicates from the sorted list >----------------------
@@ -299,7 +318,7 @@ public class InseartHead {
 
         //        ---------------< Detect a cycle <-----------------
 //        [3,2,0,-4], pos = 1
-        System.out.println("Result -> " + dlObj.hasCycle(dlObj.head1));
+//        System.out.println("Result -> " + dlObj.hasCycle(dlObj.head1));
 
     }
 }
