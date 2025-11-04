@@ -49,7 +49,7 @@ public class InseartHead {
         }
 
         slow.next = slow.next.next;
-    // ---------- if we wanted to delete the first node we need to change the head so instead of this we can write like below
+        // ---------- if we wanted to delete the first node we need to change the head so instead of this we can write like below
         return dummy.next;
     }
 
@@ -229,6 +229,54 @@ public class InseartHead {
         return false;
     }
 
+
+    //    --------------------> Finding the node where the loop is started  <-------------------
+    public ListNode detectNodeOfCycle(ListNode head) {
+        if (head == null) {
+            return null;
+        }
+
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (fast == slow) {
+                slow = head;
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+
+
+    //    --------------------> Odd Even Linked List  <-------------------
+    public ListNode oddEvenList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        ListNode current = head;
+        ListNode odd = head;
+        ListNode even = head.next;
+        ListNode evenHead = even;
+
+        while (current.next != null && current.next.next != null) {
+            odd.next = even.next;
+            odd = odd.next;
+            even.next = odd.next;
+            even = even.next;
+            current = current.next;
+        }
+
+        odd.next = evenHead;
+        return head;
+    }
+
+
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
         ListNode curr = head;
@@ -262,9 +310,9 @@ public class InseartHead {
 
 //        ------< removeNthFromEnd >------------
 //        [1,2,3,4,5]
-        dlObj.head1 = dlObj.removeNthFromEnd(dlObj.head1, 2);
-        System.out.println("After Removing from Nth from End:");
-        dlObj.printList(dlObj.head1);
+//        dlObj.head1 = dlObj.removeNthFromEnd(dlObj.head1, 2);
+//        System.out.println("After Removing from Nth from End:");
+//        dlObj.printList(dlObj.head1);
 
 
         //---------------< Remove the duplicates from the sorted list >----------------------
@@ -319,6 +367,12 @@ public class InseartHead {
         //        ---------------< Detect a cycle <-----------------
 //        [3,2,0,-4], pos = 1
 //        System.out.println("Result -> " + dlObj.hasCycle(dlObj.head1));
+
+        //        -----------<Odd Even Linked List means first all the nodes are of odd and then even >---------------
+//        [1,2,3,4,5] -> [1,3,5,2,4]
+        dlObj.head1 = dlObj.oddEvenList(dlObj.head1);
+        System.out.println("After Odd Even Linked List :");
+        dlObj.printList(dlObj.head1);
 
     }
 }
