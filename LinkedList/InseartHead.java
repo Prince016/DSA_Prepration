@@ -277,6 +277,19 @@ public class InseartHead {
     }
 
 
+    //    -------------------->Sort the Linked List  <-------------------
+    public ListNode sortList(ListNode head) {
+        if (head == null && head.next == null) {
+            return head;
+        }
+
+
+
+
+        return head;
+    }
+
+
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
         ListNode curr = head;
@@ -290,10 +303,10 @@ public class InseartHead {
     public static void main(String[] args) {
         InseartHead dlObj = new InseartHead();
 
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 5);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 4);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 5);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
 
         System.out.println("Original List of Head 1:");
@@ -370,8 +383,15 @@ public class InseartHead {
 
         //        -----------<Odd Even Linked List means first all the nodes are of odd and then even >---------------
 //        [1,2,3,4,5] -> [1,3,5,2,4]
-        dlObj.head1 = dlObj.oddEvenList(dlObj.head1);
-        System.out.println("After Odd Even Linked List :");
+//        dlObj.head1 = dlObj.oddEvenList(dlObj.head1);
+//        System.out.println("After Odd Even Linked List :");
+//        dlObj.printList(dlObj.head1);
+
+
+        //        -----------<Odd Even Linked List means first all the nodes are of odd and then even >---------------
+//        [1,3,2,5,4] -> [1,3,5,2,4]
+        dlObj.head1 = dlObj.sortList(dlObj.head1);
+        System.out.println("After Sorting Linked List :");
         dlObj.printList(dlObj.head1);
 
     }
