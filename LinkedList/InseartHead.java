@@ -1,5 +1,7 @@
 package LinkedList;
 
+import java.util.Stack;
+
 public class InseartHead {
     public ListNode head1;
     public ListNode head2;
@@ -326,6 +328,21 @@ public class InseartHead {
     }
 
 
+//    ------------------------------------------------------
+//    -----------> Stack Questions <-----------------
+//    ------------------------------------------------------
+
+    //   Reorder the List   L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …
+    public static void reorderList(ListNode head) {
+
+        Stack<Integer> leftToRight = new Stack<>();
+        Stack<Integer> rightToLeft = new Stack<>();
+
+
+
+    }
+
+
     //--------------< Printing the elments line by line >------------------
     public void printList(ListNode head) {
         ListNode curr = head;
@@ -426,9 +443,20 @@ public class InseartHead {
 
         //        -----------<Odd Even Linked List means first all the nodes are of odd and then even >---------------
 //        [1,3,2,5,4] -> [1,3,5,2,4]
-        dlObj.head1 = dlObj.sortList(dlObj.head1);
-        System.out.println("After Sorting Linked List :");
+//        dlObj.head1 = dlObj.sortList(dlObj.head1);
+//        System.out.println("After Sorting Linked List :");
+//        dlObj.printList(dlObj.head1);
+
+
+//    ------------------------------------------------------
+//    -----------> Stack Questions <-----------------
+//    ------------------------------------------------------
+//        [1,3,2,5,4] -> [1,3,5,2,4]
+//        dlObj.head1 = dlObj.reorderList(dlObj.head1);
+        dlObj.reorderList(dlObj.head1);
+        System.out.println("After Reorder Linked List :");
         dlObj.printList(dlObj.head1);
+
 
     }
 }
