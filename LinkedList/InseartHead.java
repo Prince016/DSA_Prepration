@@ -103,7 +103,7 @@ public class InseartHead {
     }
 
     //   -------------------< Printing the list in the reverse order >-----------------
-    public ListNode reverseList(ListNode head) {
+    public static ListNode reverseList(ListNode head) {
         if (head == null || head.next == null) {
             return head;
         }
@@ -133,7 +133,7 @@ public class InseartHead {
 
 
     //    -----------< Find the middle element of the List >-------------
-    public ListNode findMiddle(ListNode head) {
+    public static ListNode findMiddle(ListNode head) {
 
         if (head == null || head.next == null) {
             return head;
@@ -335,9 +335,33 @@ public class InseartHead {
     //   Reorder the List   L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …
     public static void reorderList(ListNode head) {
 
-        Stack<Integer> leftToRight = new Stack<>();
-        Stack<Integer> rightToLeft = new Stack<>();
+        if (head == null || head.next == null) {
+            return;
+        }
 
+        ListNode slow = head;
+        ListNode fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        ListNode reverseList = reverseList(slow.next);
+        slow.next = null;
+
+        ListNode curr = head;
+        ListNode dummy = reverseList;
+
+        while (curr != null && dummy != null) {
+            ListNode temp1 = curr.next;
+            curr.next = dummy;
+
+            ListNode temp2 = dummy.next;
+            dummy.next = temp1;
+
+            curr = temp1;
+            dummy = temp2;
+        }
 
 
     }
@@ -357,9 +381,8 @@ public class InseartHead {
         InseartHead dlObj = new InseartHead();
 
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 4);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 5);
-        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 3);
+        dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 2);
         dlObj.head1 = dlObj.insertAtHead(dlObj.head1, 1);
 
         System.out.println("Original List of Head 1:");
@@ -451,7 +474,7 @@ public class InseartHead {
 //    ------------------------------------------------------
 //    -----------> Stack Questions <-----------------
 //    ------------------------------------------------------
-//        [1,3,2,5,4] -> [1,3,5,2,4]
+//        [1,2,3,4] -> [1,4,2,3]
 //        dlObj.head1 = dlObj.reorderList(dlObj.head1);
         dlObj.reorderList(dlObj.head1);
         System.out.println("After Reorder Linked List :");
