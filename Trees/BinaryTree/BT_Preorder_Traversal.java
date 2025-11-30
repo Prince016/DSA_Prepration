@@ -2,8 +2,7 @@
 package Trees.BinaryTree;
 
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 class TreeNode {
     int val;
@@ -44,6 +43,21 @@ public class BT_Preorder_Traversal {
         preOrder(root.right, list);
     }
 
+    //-------------> Iterative approach <---------
+    public List<Integer> preorderTraversal2(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        if (root == null) return result;
+        Stack<TreeNode> stack = new Stack<>();
+        stack.add(root);
+        while (!stack.isEmpty()) {
+            root = stack.pop();
+            result.add(root.val);
+            if (root.right != null) stack.push(root.right);
+            if (root.left != null) stack.push(root.left);
+        }
+        return result;
+    }
+
 
     //===================================================
     //-------------> InOrder Traversal  <-----------------
@@ -60,6 +74,25 @@ public class BT_Preorder_Traversal {
         inOrder(root.left, list);
         list.add(root.val);
         inOrder(root.right, list);
+    }
+
+    //-------------> Iterative approach <---------
+    public List<Integer> inorderTraversal2(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode node = root;
+        while (true) {
+            if (node != null) {
+                stack.push(node);
+                node = node.left;
+            } else {
+                if (stack.isEmpty()) break;
+                node = stack.pop();
+                result.add(node.val);
+                node = node.right;
+            }
+        }
+        return result;
     }
 
 
@@ -81,6 +114,89 @@ public class BT_Preorder_Traversal {
         list.add(root.val);
     }
 
+    //-------------> Iterative approach Using 2 Stack <---------
+    public List<Integer> postorderTraversa2(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        Stack<TreeNode> s1 = new Stack<>();
+        Stack<TreeNode> s2 = new Stack<>();
+        if (root == null) return result;
+        s1.add(root);
+        while (!s1.isEmpty()) {
+            root = s1.pop();
+            s2.add(root);
+            if (root.left != null) s1.add(root.left);
+            if (root.right != null) s1.add(root.right);
+        }
+
+        while (!s2.isEmpty()) {
+            result.add(s2.pop().val);
+        }
+        return result;
+    }
+
+
+    //-------------> Iterative approach Using 1 Stack <---------
+    public List<Integer> postorderTraversa3(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        if (root == null) return result;
+        TreeNode curr = root;
+        while (curr != null || !stack.isEmpty()) {
+
+            if (curr != null) {
+                stack.add(curr);
+                curr = curr.left;
+            } else {
+                TreeNode temp = stack.peek().right;
+                if (temp == null) {
+                    temp = stack.peek();
+                    stack.pop();
+                    result.add(temp.val);
+                    while (!stack.isEmpty() && temp == stack.peek().right) {
+                        temp = stack.peek();
+                        stack.pop();
+                        result.add(temp.val);
+                    }
+                } else {
+                    curr = temp;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    //===================================================
+    //------------->Level Order Traversal  <-----------------
+    //====================================================
+    public static List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> ans = new ArrayList<>();
+        if (root == null) {
+            return ans;
+        }
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> level = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                level.add(node.val);
+                if (node.left != null) {
+                    queue.add(node.left);
+                }
+                if (node.right != null) {
+                    queue.add(node.right);
+                }
+            }
+            ans.add(level);
+        }
+
+        return ans;
+    }
+
 
     //===================================================
     //--------------------> Printing the List <-----------------
@@ -94,7 +210,6 @@ public class BT_Preorder_Traversal {
         System.out.println("]");
     }
 
-
     public static void main(String[] args) {
 
         TreeNode root = new TreeNode(1);
@@ -105,18 +220,28 @@ public class BT_Preorder_Traversal {
 
 
         //-----------------------> PreOrder Traversal  <--------------
+//        System.out.println("PreOrder Traversal of Tree:");
 //        List<Integer> result = preorderTraversal(root);
 //        printList(result);
 
 
-        //-----------------------> PreOrder Traversal  <--------------
+        //-----------------------> InOrder Traversal  <--------------
+//        System.out.println("InOrder Traversal of Tree:");
 //        List<Integer> result = inorderTraversal(root);
 //        printList(result);
 
 
-        //-----------------------> PreOrder Traversal  <--------------
-        List<Integer> result = postorderTraversal(root);
-        printList(result);
+        //-----------------------> Post Order Traversal  <--------------
+//        System.out.println("Post Traversal of Tree:");
+//        List<Integer> result = postorderTraversal(root);
+//        printList(result);
+
+        //-----------------------> Level Order Traversal  <--------------
+        List<List<Integer>> result = levelOrder(root);
+        System.out.println("Level Order Traversal of Tree:");
+        for (List<Integer> level : result) {
+            System.out.print(level + ", ");
+        }
 
     }
 }
