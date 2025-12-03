@@ -198,6 +198,40 @@ public class BT_Preorder_Traversal {
     }
 
 
+    //====================================================
+    //------------->Height of the Binary Tree  <-----------------
+    //====================================================
+
+    public static int maxDepth(TreeNode root) {
+        if (root == null) return 0;
+
+        int lh = maxDepth(root.left);
+        int rh = maxDepth(root.right);
+
+        return 1 + Math.max(lh, rh);
+    }
+
+    //====================================================
+    //------------->Check if the Binary Tree is Balanced Binary Tree  <-----------------
+    //====================================================
+    public static boolean isBalanced(TreeNode root) {
+
+        return dfsHeight(root) != -1;
+    }
+
+    public static int dfsHeight(TreeNode root) {
+        if (root == null) return 0;
+
+        int lh = dfsHeight(root.left);
+        if (lh == -1) return -1;
+        int rh = dfsHeight(root.right);
+        if (rh == -1) return -1;
+
+        if (Math.abs(lh - rh) > 1) return -1;
+
+        return 1 + Math.max(lh, rh);
+    }
+
     //===================================================
     //--------------------> Printing the List <-----------------
     //====================================================
@@ -237,11 +271,16 @@ public class BT_Preorder_Traversal {
 //        printList(result);
 
         //-----------------------> Level Order Traversal  <--------------
-        List<List<Integer>> result = levelOrder(root);
-        System.out.println("Level Order Traversal of Tree:");
-        for (List<Integer> level : result) {
-            System.out.print(level + ", ");
-        }
+//        List<List<Integer>> result = levelOrder(root);
+//        System.out.println("Level Order Traversal of Tree:");
+//        for (List<Integer> level : result) {
+//            System.out.print(level + ", ");
+//        }
 
+        //-----------------------> Height of binary Tree  <--------------
+//        System.out.println("height of Binary tree -> " + maxDepth(root));
+
+        //----------------------->Check if the Binary Tree is Balanced Binary Tree  <--------------
+        System.out.println("Result  -> " + isBalanced(root));
     }
 }
