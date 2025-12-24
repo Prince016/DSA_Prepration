@@ -1,8 +1,6 @@
-package arrays_folder;
+package arrays_folder.Medium;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 
 public class Two_Sum {
 
