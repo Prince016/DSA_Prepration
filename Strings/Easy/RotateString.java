@@ -1,6 +1,4 @@
-package Strings;
-
-import java.util.Arrays;
+package Strings.Easy;
 
 public class RotateString {
 

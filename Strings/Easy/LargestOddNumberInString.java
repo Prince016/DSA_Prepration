@@ -1,4 +1,4 @@
-package Strings;
+package Strings.Easy;
 
 import java.util.ArrayList;
 import java.util.List;
