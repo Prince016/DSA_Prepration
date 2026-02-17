@@ -1,4 +1,4 @@
-package Recursion;
+package Recursion.SubSequencesPattern;
 
 import java.util.ArrayList;
 import java.util.List;
