@@ -1,4 +1,4 @@
-package arrays_folder;
+package arrays_folder.Easy;
 
 public class MaxConsecutivesOnes {
 

@@ -1,3 +1,5 @@
+package arrays_folder.Easy;
+
 public class SecondLargestElement {
     public static int SecondLargestElement(int[] nums, int n) {
         int max = Integer.MIN_VALUE;
