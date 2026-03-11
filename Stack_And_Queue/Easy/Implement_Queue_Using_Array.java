@@ -1,4 +1,4 @@
-package Stack_And_Queue;
+package Stack_And_Queue.Easy;
 
 public class Implement_Queue_Using_Array {
 
