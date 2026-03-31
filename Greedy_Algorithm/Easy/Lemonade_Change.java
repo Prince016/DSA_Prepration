@@ -1,4 +1,4 @@
-package Greedy_Algorithm;
+package Greedy_Algorithm.Easy;
 
 public class Lemonade_Change {
 
@@ -8,7 +8,6 @@ public class Lemonade_Change {
         int five = 0, ten = 0;
 
         for (int i = 0; i < n; i++) {
-
             if (bills[i] == 5) {
                 five = five + 1;
             } else if (bills[i] == 10) {

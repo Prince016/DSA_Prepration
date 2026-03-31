@@ -1,4 +1,4 @@
-package Greedy_Algorithm;
+package Greedy_Algorithm.Easy;
 
 import java.util.Arrays;
 
