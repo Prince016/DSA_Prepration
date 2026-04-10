@@ -232,6 +232,54 @@ public class BT_Preorder_Traversal {
         return 1 + Math.max(lh, rh);
     }
 
+
+    //------------->Diameter of the Binary Tree  <-----------------
+
+    public static int diameterOfBinaryTree(TreeNode root) {
+        if (root == null) return 0;
+        int[] dia = new int[1];
+        treeHeight(root, dia);
+        return dia[0];
+    }
+
+    public static int treeHeight(TreeNode root, int[] dia) {
+        if (root == null) return 0;
+
+        int lh = treeHeight(root.left, dia);
+        int rh = treeHeight(root.right, dia);
+
+        dia[0] = Math.max(dia[0], lh + rh);
+        return 1 + Math.max(lh, rh);
+    }
+
+
+// -------------------   Same Tree ------------------------
+
+    public static boolean isSameTree(TreeNode p, TreeNode q) {
+        if (p == null || q == null) return (p == q);
+
+        return p.val == q.val && isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+    }
+
+    // -------------------   Maximum Path Sum ------------------------
+
+    public static int maxPathSum(TreeNode root) {
+
+        int[] maxValue = new int[1];
+        maxValue[0] = Integer.MIN_VALUE;
+        maxPath(root, maxValue);
+        return maxValue[0];
+    }
+
+    public static int maxPath(TreeNode root, int[] maxValue) {
+        if (root == null) return 0;
+        int lh = Math.max(0,maxPath(root.left, maxValue));
+        int rh = Math.max(0,maxPath(root.right, maxValue));
+        maxValue[0] = Math.max(maxValue[0], (root.val + lh + rh));
+        return root.val + Math.max(lh, rh);
+    }
+
+
     //===================================================
     //--------------------> Printing the List <-----------------
     //====================================================
@@ -251,6 +299,12 @@ public class BT_Preorder_Traversal {
         root.right = new TreeNode(3);
         root.left.left = new TreeNode(4);
         root.left.right = new TreeNode(5);
+
+        TreeNode root2 = new TreeNode(-10);
+        root2.left = new TreeNode(9);
+        root2.right = new TreeNode(20);
+        root2.right.left = new TreeNode(15);
+        root2.right.right = new TreeNode(7);
 
 
         //-----------------------> PreOrder Traversal  <--------------
@@ -281,6 +335,19 @@ public class BT_Preorder_Traversal {
 //        System.out.println("height of Binary tree -> " + maxDepth(root));
 
         //----------------------->Check if the Binary Tree is Balanced Binary Tree  <--------------
-        System.out.println("Result  -> " + isBalanced(root));
+//        System.out.println("Result  -> " + isBalanced(root));
+
+
+        //-----------------------> Diameter  of binary Tree  <--------------
+//        System.out.println("Diamter  of Binary tree -> " + diameterOfBinaryTree(root));
+
+
+        //-----------------------> Same Tree or not   <--------------
+//        System.out.println(" Same Tree or not -> " + isSameTree(root, root));
+
+        //-----------------------> Maximum Path Sum   <--------------
+        System.out.println(" Maximum Path Sum -> " + maxPathSum(root2));
+
+
     }
 }
