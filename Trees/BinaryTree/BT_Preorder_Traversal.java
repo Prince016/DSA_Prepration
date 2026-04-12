@@ -273,10 +273,113 @@ public class BT_Preorder_Traversal {
 
     public static int maxPath(TreeNode root, int[] maxValue) {
         if (root == null) return 0;
-        int lh = Math.max(0,maxPath(root.left, maxValue));
-        int rh = Math.max(0,maxPath(root.right, maxValue));
+        int lh = Math.max(0, maxPath(root.left, maxValue));
+        int rh = Math.max(0, maxPath(root.right, maxValue));
         maxValue[0] = Math.max(maxValue[0], (root.val + lh + rh));
         return root.val + Math.max(lh, rh);
+    }
+
+    //-------------> Zig Zag Traversal  <-----------------
+
+    public static List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (root == null) return res;
+
+        Queue<TreeNode> q = new LinkedList<>();
+        q.add(root);
+        boolean flag = false;
+
+        while (!q.isEmpty()) {
+            int size = q.size();
+            List<Integer> level = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = q.poll();
+//                 used when the u take array not list ok
+//                int index = flag ? i : size - 1 - i;
+//                level.add(index, node.val);
+
+                if (flag) {
+                    level.addFirst(node.val);
+                } else {
+                    level.addLast(node.val);
+                }
+                if (node.left != null) {
+                    q.add(node.left);
+                }
+                if (node.right != null) {
+                    q.add(node.right);
+                }
+            }
+            flag = !flag;
+            res.add(level);
+        }
+        return res;
+    }
+
+
+    //-------------> Boundary Traversal  <-----------------
+    public static boolean isLeaf(TreeNode root) {
+        return root.left == null && root.right == null;
+    }
+
+    public static void addLeftBoundary(TreeNode root, List<Integer> res) {
+        TreeNode curr = root.left;
+        while (curr != null) {
+            if (!isLeaf(curr)) {
+                res.add(curr.val);
+            }
+            if (curr.left != null) {
+                curr = curr.left;
+            } else {
+                curr = curr.right;
+            }
+        }
+    }
+
+    public static void addRightBoundary(TreeNode root, List<Integer> res) {
+        TreeNode curr = root.right;
+        List<Integer> temp = new ArrayList<>();
+        while (curr != null) {
+            if (!isLeaf(curr)) {
+                temp.add(curr.val);
+            }
+            if (curr.right != null) {
+                curr = curr.right;
+            } else {
+                curr = curr.left;
+            }
+        }
+        for (int i = temp.size() - 1; i >= 0; --i) {
+            res.add(temp.get(i));
+        }
+    }
+
+    public static void addLeaves(TreeNode root, List<Integer> res) {
+        if (isLeaf(root)) {
+            res.add(root.val);
+            return;
+        }
+        if (root.left != null) {
+            addLeaves(root.left, res);
+        }
+        if (root.right != null) {
+            addLeaves(root.right, res);
+        }
+    }
+
+    public static List<Integer> printBoundary(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        if (root == null) {
+            return res;
+        }
+        if (!isLeaf(root)) {
+            res.add(root.val);
+        }
+        addLeftBoundary(root, res);
+        addLeaves(root, res);
+        addRightBoundary(root, res);
+
+        return res;
     }
 
 
@@ -346,8 +449,17 @@ public class BT_Preorder_Traversal {
 //        System.out.println(" Same Tree or not -> " + isSameTree(root, root));
 
         //-----------------------> Maximum Path Sum   <--------------
-        System.out.println(" Maximum Path Sum -> " + maxPathSum(root2));
+//        System.out.println(" Maximum Path Sum -> " + maxPathSum(root2));
 
+        //-----------------------> Maximum Path Sum   <--------------
+//        List<List<Integer>> ans = zigzagLevelOrder(root);
+//        System.out.println(ans);
+
+
+        //-----------------------> Boundary Traversal  <--------------
+        System.out.println("Post Traversal of Tree:");
+        List<Integer> result = printBoundary(root);
+        printList(result);
 
     }
 }
