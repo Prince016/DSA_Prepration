@@ -24,6 +24,17 @@ class TreeNode {
     }
 }
 
+class Pair {
+    int line;
+    TreeNode node;
+
+    Pair(TreeNode node, int line) {
+        this.node = node;
+        this.line = line;
+    }
+
+}
+
 public class BT_Preorder_Traversal {
 
     //====================================================
@@ -383,6 +394,84 @@ public class BT_Preorder_Traversal {
     }
 
 
+    //-------------> Top View of Binary Tree <----------------
+
+    public static ArrayList<Integer> topView(TreeNode root) {
+
+        ArrayList<Integer> res = new ArrayList<>();
+        if (root == null) return res;
+        Queue<Pair> q = new LinkedList<>();
+        q.add(new Pair(root, 0));
+
+        Map<Integer, Integer> map = new TreeMap<>();
+
+        while (!q.isEmpty()) {
+            Pair p = q.poll();
+            TreeNode temp = p.node;
+            int line = p.line;
+            if (map.get(line) == null) map.put(line, temp.val);
+
+            if (temp.left != null) q.add(new Pair(temp.left, line - 1));
+            if (temp.right != null) q.add(new Pair(temp.right, line + 1));
+
+        }
+
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            res.add(entry.getValue());
+        }
+
+        return res;
+    }
+
+    //-------------> Bottom View of Binary Tree <----------------
+    public static ArrayList<Integer> bottomView(TreeNode root) {
+        ArrayList<Integer> res = new ArrayList<>();
+        if (root == null) return res;
+        Queue<Pair> q = new LinkedList<>();
+        q.add(new Pair(root, 0));
+        Map<Integer, Integer> map = new TreeMap<>();
+
+        while (!q.isEmpty()) {
+            Pair p = q.poll();
+            TreeNode temp = p.node;
+            int line = p.line;
+            map.put(line, temp.val);
+            if (temp.left != null) q.add(new Pair(temp.left, line - 1));
+            if (temp.right != null) q.add(new Pair(temp.right, line + 1));
+        }
+
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            res.add(entry.getValue());
+        }
+
+        return res;
+    }
+
+    //-------------> Right side View of Binary Tree <----------------
+    public static List<Integer> rightSideView(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        rightView(root, res, 0);
+        return res;
+    }
+
+    public static void rightView(TreeNode node, List<Integer> res, int level) {
+        if (node == null) return;
+        if (level == res.size()) res.add(node.val);
+        rightView(node.right, res, level + 1);
+        rightView(node.left, res, level + 1);
+    }
+
+    //-------------> Symmetric Tree (Means mirror image ) <----------------
+    public static boolean isSymmetric(TreeNode root) {
+        return (root == null) || isSymmetricView(root.left, root.right);
+    }
+
+    public static boolean isSymmetricView(TreeNode left, TreeNode right) {
+        if (left == null || right == null) return left == right;
+        if (left.val != right.val) return false;
+        return isSymmetricView(left.left, right.right) && isSymmetricView(left.right, right.left);
+    }
+
     //===================================================
     //--------------------> Printing the List <-----------------
     //====================================================
@@ -397,18 +486,45 @@ public class BT_Preorder_Traversal {
 
     public static void main(String[] args) {
 
+        // Create a sample binary tree
+        //     1
+        //    / \
+        //   2  3
+        //  / \
+        // 4   5
         TreeNode root = new TreeNode(1);
         root.left = new TreeNode(2);
         root.right = new TreeNode(3);
         root.left.left = new TreeNode(4);
         root.left.right = new TreeNode(5);
 
+
+        // Create a sample binary tree
+        //     -10
+        //    /    \
+        //   9     20
+        //         / \
+        //       15   7
         TreeNode root2 = new TreeNode(-10);
         root2.left = new TreeNode(9);
         root2.right = new TreeNode(20);
         root2.right.left = new TreeNode(15);
         root2.right.right = new TreeNode(7);
 
+
+        // Create a sample binary tree
+        //       10
+        //    /     \
+        //   20      30
+        //  / \     / \
+        // 40  60  90  100
+        TreeNode root3 = new TreeNode(10);
+        root3.left = new TreeNode(20);
+        root3.right = new TreeNode(30);
+        root3.left.left = new TreeNode(40);
+        root3.left.right = new TreeNode(60);
+        root3.right.left = new TreeNode(90);
+        root3.right.right = new TreeNode(100);
 
         //-----------------------> PreOrder Traversal  <--------------
 //        System.out.println("PreOrder Traversal of Tree:");
@@ -457,9 +573,33 @@ public class BT_Preorder_Traversal {
 
 
         //-----------------------> Boundary Traversal  <--------------
-        System.out.println("Post Traversal of Tree:");
-        List<Integer> result = printBoundary(root);
-        printList(result);
+//        System.out.println("Post Traversal of Tree:");
+//        List<Integer> result = printBoundary(root);
+//        printList(result);
 
+        //-----------------------> Top View  <--------------
+//        System.out.println("Top view");
+//        ArrayList<Integer> result = topView(root3);
+//        for (int i : result) {
+//            System.out.print(i + " ");
+//        }
+
+        //-----------------------> bottom View  <--------------
+//        System.out.println("\n" + "Bottom view");
+//        ArrayList<Integer> result1 = bottomView(root3);
+//        for (int i : result1) {
+//            System.out.print(i + " ");
+//        }
+
+
+        //-----------------------> Right Side  View  <--------------
+//        System.out.println("\n" + "Right side view");
+//        List<Integer> result = rightSideView(root);
+//        for (int i : result) {
+//            System.out.print(i + " ");
+//        }
+
+        //-----------------------> Symmetric  tree or not   <--------------
+        System.out.println("Tree is Symmetric or not -> " + isSymmetric(root));
     }
 }
