@@ -16,7 +16,7 @@ public class BFS {
         vis[0] = true;
 
         while (!queue.isEmpty()) {
-            Integer node = queue.poll();
+            int node = queue.poll();
             bfs.add(node);
 
             for (Integer it : adj.get(node)) {
