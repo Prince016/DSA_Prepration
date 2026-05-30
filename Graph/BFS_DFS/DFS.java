@@ -1,8 +1,6 @@
-package Graph;
+package Graph.BFS_DFS;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 public class DFS {
 

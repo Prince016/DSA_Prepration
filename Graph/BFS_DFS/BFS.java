@@ -1,4 +1,4 @@
-package Graph;
+package Graph.BFS_DFS;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
