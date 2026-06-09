@@ -17,6 +17,7 @@ public class Dijkstra_Set {
     public int[] dijkstra(int V, int[][] edges, int src) {
 
         List<List<int[]>> adj = new ArrayList<>();
+        int max = Integer.MAX_VALUE;
 
         for (int i = 0; i < V; i++) {
             adj.add(new ArrayList<>());

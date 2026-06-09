@@ -1,4 +1,4 @@
-package DP;
+package DP._1P_2P;
 
 public class Climbing_Stairs {
 
