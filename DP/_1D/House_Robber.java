@@ -1,4 +1,4 @@
-package DP._1P_2P;
+package DP._1D;
 
 public class House_Robber {
 
