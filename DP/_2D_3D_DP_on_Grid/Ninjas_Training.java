@@ -26,7 +26,7 @@ public class Ninjas_Training {
 
 		for (int i = 0; i < 3; i++) {
 			if (i != last) {
-				int activity = traing(day - 1, last, points, dp) + points[day][i];
+				int activity = traing(day - 1, i, points, dp) + points[day][i];
 				max = Math.max(max, activity);
 			}
 		}
@@ -47,12 +47,33 @@ public class Ninjas_Training {
 	// -----------------> using Tabulation <---------------
 
 	public int ninjaTraining_Tab(int n, int[][] points) {
+		int[][] dp = new int[n][4];
 
+		dp[0][0] = Math.max(points[0][1], points[0][2]);
+		dp[0][1] = Math.max(points[0][0], points[0][2]);
+		dp[0][2] = Math.max(points[0][0], points[0][1]);
+		dp[0][3] = Math.max(points[0][0], Math.max(points[0][1], points[0][2]));
+
+		for (int day = 1; day < n; day++) {
+			for (int last = 0; last < 4; last++) {
+				dp[day][last] = 0;
+
+				for (int task = 0; task < 3; task++) {
+					if (task != last) {
+						int activity = dp[day - 1][last] + points[day][task];
+						dp[day][last] = Math.max(dp[day][last], activity);
+					}
+				}
+			}
+		}
+
+		return dp[n - 1][3];
 	}
 
 	// -----------------> using Tabulation With Space <---------------
 
 	public int ninjaTraining_Tab_Space(int n, int[][] points) {
+		return 1;
 
 	}
 
