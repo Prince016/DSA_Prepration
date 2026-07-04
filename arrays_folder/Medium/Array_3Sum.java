@@ -41,7 +41,7 @@ public class Array_3Sum {
 		int[] arr = { -1, 0, 1, 2, -1, -4 };
 		int n = arr.length;
 		Array_3Sum obj = new Array_3Sum();
-		List<List<Integer>> res = obj.threeSum(arr, n);
+		List<List<Integer>> res = obj.threeSum(arr);
 
 		for (List<Integer> triplet : res) {
 			for (int num : triplet)
