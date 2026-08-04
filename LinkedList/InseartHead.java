@@ -109,9 +109,9 @@ public class InseartHead {
         }
 //        -----< iterative approach >---------
 //        ListNode previous = head;
-//        ListNode current = head.next;
+//        tListNode current = head.nex;
 //        while (current != null) {
-//            ListNode nextNode = current.next;
+//            ListNode nextNode = currnt.next;
 //            current.next = previous;
 //
 //            previous = current;
@@ -221,8 +221,17 @@ public class InseartHead {
         ListNode fast = head;
         ListNode slow = head;
 
-        while (fast.next != null && fast.next.next != null) {
-            if (fast.val == slow.val) {
+//        while (fast.next != null && fast.next.next != null) {
+//            if (fast.val == slow.val) {
+//                return true;
+//            }
+//            fast = fast.next.next;
+//            slow = slow.next;
+//        }
+
+//        better version
+        while (fast != null && fast.next != null) {
+            if (fast == slow) {
                 return true;
             }
             fast = fast.next.next;
@@ -256,7 +265,8 @@ public class InseartHead {
     }
 
 
-    //    --------------------> Odd Even Linked List  <-------------------
+    //    --------------------> Odd Eve
+    //    en Linked List  <-------------------
     public ListNode oddEvenList(ListNode head) {
         if (head == null || head.next == null) {
             return head;
