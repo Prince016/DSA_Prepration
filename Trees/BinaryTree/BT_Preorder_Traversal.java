@@ -533,57 +533,80 @@ public class BT_Preorder_Traversal {
 
 	// Decodes your encoded data to tree.
 	public static TreeNode deserialize(String data) {
-        if(data.isEmpty()) return null;
-        Queue<TreeNode> q = new LinkedList<>();
-        String[] values = data.split(",");
-        TreeNode root = new TreeNode(Integer.parseInt(values[0]));
-        q.add(root);
-        int i=1;
-        while (!q.isEmpty() && i < values.length) {
-            TreeNode node = q.poll();
-            if(!values[i].equals("#")){
-                TreeNode leftNode = new TreeNode(Integer.parseInt(values[i]));
-                node.left=leftNode;
-                q.add(leftNode);
-            }
-            i++;
-            if(!values[i].equals("#")){
-                TreeNode rightNode = new TreeNode(Integer.parseInt(values[i]));
-                node.right=rightNode;
-                q.add(rightNode);
-            }
-            i++;
-        }
-        return root;
+		if (data.isEmpty())
+			return null;
+		Queue<TreeNode> q = new LinkedList<>();
+		String[] values = data.split(",");
+		TreeNode root = new TreeNode(Integer.parseInt(values[0]));
+		q.add(root);
+		int i = 1;
+		while (!q.isEmpty() && i < values.length) {
+			TreeNode node = q.poll();
+			if (!values[i].equals("#")) {
+				TreeNode leftNode = new TreeNode(Integer.parseInt(values[i]));
+				node.left = leftNode;
+				q.add(leftNode);
+			}
+			i++;
+			if (!values[i].equals("#")) {
+				TreeNode rightNode = new TreeNode(Integer.parseInt(values[i]));
+				node.right = rightNode;
+				q.add(rightNode);
+			}
+			i++;
+		}
+		return root;
 	}
 
+	// -------------> Subtree of Another Tree <----------------
 
-    // -------------> Subtree of Another Tree <----------------
+	public static boolean isSubtree(TreeNode root, TreeNode subRoot) {
+		if (subRoot == null) {
+			return true;
+		}
+		if (root == null) {
+			return false;
+		}
+		if (isSametree(root, subRoot)) {
+			return true;
+		}
+		return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
+	}
 
+	public static boolean isSametree(TreeNode root, TreeNode subRoot) {
+		if (root == null || subRoot == null) {
+			return root == subRoot;
+		}
+		if (root.val != subRoot.val) {
+			return false;
+		}
+		return isSametree(root.left, subRoot.left) && isSametree(root.right, subRoot.right);
+	}
 
-    public static boolean isSubtree(TreeNode root, TreeNode subRoot) {
-          if(subRoot==null){
-              return true;
-          }
-          if(root==null){
-              return false;
-          }
-          if(isSametree(root,subRoot)){
-              return true;
-          }
-          return isSubtree(root.left,subRoot) || isSubtree(root.right,subRoot);
-    }
-    public static boolean isSametree(TreeNode root, TreeNode subRoot) {
-        if(root==null || subRoot==null){
-            return root==subRoot;
-        }
-        if(root.val!=subRoot.val){
-            return false;
-        }
-        return isSametree(root.left,subRoot.left) && isSametree(root.right,subRoot.right);
-    }
+//    ------> Construct Binary Tree from Inorder and Postorder Traversal <--------
 
+	public static TreeNode buildTree(int[] inorder, int[] postorder) {
+		TreeNode root = new TreeNode(inorder[0]);
+		HashMap<Integer, Integer> map = new HashMap<>();
+		for (int i = 0; i < inorder.length; i++) {
+			map.put(inorder[i], i);
+		}
+		return buildTreeHelper(inorder, 0, inorder.length - 1, postorder, 0, postorder.length - 1, map);
+	}
 
+	public static TreeNode buildTreeHelper(int[] inorder, int is, int ie, int[] postorder, int ps, int pe,
+			HashMap<Integer, Integer> map) {
+		if (is > ie || ps > pe)
+			return null;
+		TreeNode root = new TreeNode(postorder[pe]);
+		int inorderRoot = map.get(postorder[pe]);
+		int numleft = inorderRoot - is;
+
+		root.left = buildTreeHelper(inorder, is, inorderRoot - 1, postorder, ps, ps + numleft - 1, map);
+		root.right = buildTreeHelper(inorder, inorderRoot + 1, ie, postorder, ps + numleft, pe - 1, map);
+		return root;
+
+	}
 
 	// ===================================================
 	// --------------------> Printing the List <-----------------
@@ -713,9 +736,8 @@ public class BT_Preorder_Traversal {
 		TreeNode node = invertTree(root3);
 //		System.out.println(" Invert Binary Tree --> " + node);
 
-
-        // ------------->Serialize & Deserialize Binary Tree ) <----------------
-        // Print original tree using in-order traversal
+		// ------------->Serialize & Deserialize Binary Tree ) <----------------
+		// Print original tree using in-order traversal
 //        System.out.print("Orignal Tree: ");
 //        inorderTraversal(root);
 //        System.out.println();
@@ -731,8 +753,7 @@ public class BT_Preorder_Traversal {
 //        System.out.print("Tree after deserialisation: ");
 //        inorderTraversal(deserialized);
 
-        // -------------> Subtree of Another Tree  <----------------
-
+		// -------------> Subtree of Another Tree <----------------
 
 	}
 }

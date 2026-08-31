@@ -208,7 +208,9 @@ public class Search_In_BST {
     public static TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
         if (root == null) return root;
         int curr = root.val;
+//        if both of them lie on the right
         if (curr < p.val && curr < q.val) return lowestCommonAncestor(root.right, p, q);
+//        if both of them lie on the left
         if (curr > p.val && curr > q.val) return lowestCommonAncestor(root.left, p, q);
         return root;
     }
