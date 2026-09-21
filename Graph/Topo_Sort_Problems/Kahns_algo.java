@@ -24,8 +24,8 @@ public class Kahns_algo {
             }
         }
 
-        int[] topo = new int[V];
-        int j = 0;
+		int[] topo = new int[V];
+		int j = 0;
         while (!q.isEmpty()) {
             int val = q.peek();
             q.poll();
@@ -33,7 +33,8 @@ public class Kahns_algo {
 
             for (int vertex : adj.get(val)) {
                 indegree[vertex]--;
-                if (indegree[vertex] == 0) q.add(vertex);
+                if (indegree[vertex] == 0)
+                    q.add(vertex);
             }
         }
         return topo;
