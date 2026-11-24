@@ -2,100 +2,119 @@ package Stack_And_Queue.MonotonicStackAndQueues;
 
 public class Trapping_Rain_Water {
 
+	// ==============> Brute force tc-> O(n^2) Sc -> O(1) <=============
+	public int trap1(int[] height) {
 
-    //    ==============> Brute force tc->  O(n^2) Sc -> O(1) <=============
-    public int trap1(int[] height) {
+		int n = height.length;
+		int total = 0;
+		int leftMax = 0;
 
-        int n = height.length;
-        int total = 0;
-        int leftMax = 0;
+		for (int i = 0; i < n; i++) {
+			int rightMax = 0;
 
-        for (int i = 0; i < n; i++) {
-            int rightMax = 0;
+			leftMax = Math.max(leftMax, height[i]);
 
-            leftMax = Math.max(leftMax, height[i]);
+			for (int j = i; j < n; j++) {
+				if (height[j] > rightMax) {
+					rightMax = height[j];
+				}
+			}
 
-            for (int j = i; j < n; j++) {
-                if (height[j] > rightMax) {
-                    rightMax = height[j];
-                }
-            }
+			total += Math.min(leftMax, rightMax) - height[i];
+		}
 
-            total += Math.min(leftMax, rightMax) - height[i];
-        }
+		return total;
+	}
 
-        return total;
-    }
+// better solution 
+	public int trap3(int[] height) {
+		int total = 0;
+		int n = height.length;
 
+		int[] leftMax = new int[n];
+		int[] rightMax = new int[n];
+		leftMax[0] = height[0];
+		rightMax[n - 1] = height[n - 1];
 
-    //    ==============> Optimal tc->  O(n) Sc -> O(1) <=============
-    public int trap(int[] height) {
-        int n = height.length;
-        int leftMax = 0, rightMax = 0;
-        int l = 0, r = n - 1;
+		for (int i = 1; i < n; i++) {
+			leftMax[i] = Math.max(leftMax[i - 1], height[i]);
+			rightMax[n - 1 - i] = Math.max(rightMax[n-i], height[n-1-i]);
+		}
 
-        int total = 0;
-        while (l < r) {
-            if (height[l] <= height[r]) {
+		for (int i = 0; i < n; i++) {
+			total += Math.min(leftMax[i], rightMax[i]) - height[i];
+		}
 
-                if (height[l] < leftMax) {
-                    total += leftMax - height[l];
-                } else {
-                    leftMax = height[l];
-                }
-                l++;
-            } else {
+		return total;
+	}
 
-                if (height[r] < rightMax) {
-                    total += rightMax - height[r];
-                } else {
-                    rightMax = height[r];
-                }
-                r--;
-            }
-        }
+	// ==============> Optimal tc-> O(n) Sc -> O(1) <=============
+	public int trap(int[] height) {
+		int n = height.length;
+		int leftMax = 0, rightMax = 0;
+		int l = 0, r = n - 1;
 
-        return total;
-    }
+		int total = 0;
+		while (l < r) {
+			if (height[l] <= height[r]) {
 
+				if (height[l] < leftMax) {
+					total += leftMax - height[l];
+				} else {
+					leftMax = height[l];
+				}
+				l++;
+			} else {
 
-    public int trap2(int[] height) {
+				if (height[r] < rightMax) {
+					total += rightMax - height[r];
+				} else {
+					rightMax = height[r];
+				}
+				r--;
+			}
+		}
 
-        int n = height.length;
-        int totalWater = 0;
+		return total;
+	}
 
-        int leftMax = 0;
-        int rightMax = 0;
+	public int trap2(int[] height) {
 
-        int start = 0;
-        int end = n - 1;
+		int n = height.length;
+		int totalWater = 0;
 
-        while (start < end) {
+		int leftMax = 0;
+		int rightMax = 0;
 
-            leftMax = Math.max(leftMax, height[start]);
-            rightMax = Math.max(rightMax, height[end]);
+		int start = 0;
+		int end = n - 1;
 
-            if (leftMax < rightMax) {
+		while (start < end) {
 
-                totalWater += leftMax - height[start];
-                start++;
+			leftMax = Math.max(leftMax, height[start]);
+			rightMax = Math.max(rightMax, height[end]);
 
-            } else {
+			if (leftMax < rightMax) {
 
-                totalWater += rightMax - height[end];
-                end--;
-            }
-        }
+				totalWater += leftMax - height[start];
+				start++;
 
-        return totalWater;
-    }
+			} else {
 
-    public static void main(String[] args) {
+				totalWater += rightMax - height[end];
+				end--;
+			}
+		}
 
-        Trapping_Rain_Water obj = new Trapping_Rain_Water();
+		return totalWater;
+	}
 
-        int[] height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
-        System.out.println("Result --> " + obj.trap(height));
-    }
+	public static void main(String[] args) {
+
+		Trapping_Rain_Water obj = new Trapping_Rain_Water();
+
+		int[] height = { 0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1 };
+		System.out.println("Result --> " + obj.trap(height));
+	}
 
 }
