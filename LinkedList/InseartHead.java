@@ -1,6 +1,7 @@
 package LinkedList;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Stack;
 
@@ -88,7 +89,7 @@ public class InseartHead {
 		return head;
 	}
 
-	// -------------< Remove the elment that is equal to the val >
+	// -------------< Remove the elment that is equal to the val > //
 	// ------------------
 	public ListNode removeElements(ListNode head, int val) {
 		ListNode newNode = new ListNode(0);
@@ -113,7 +114,7 @@ public class InseartHead {
 		}
 //        -----< iterative approach >---------
 //        ListNode previous = head;
-//        tListNode current = head.nex;
+//        tListNode current = head.next;
 //        while (current != null) {
 //            ListNode nextNode = currnt.next;
 //            current.next = previous;
@@ -169,7 +170,7 @@ public class InseartHead {
 		return true;
 	}
 
-	// -----------> Check the List is Palindrome or not <--------------------
+	// -----------> Find the intersection point  <--------------------
 	public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
 		if (headA == null || headB == null) {
 			return null;
@@ -233,11 +234,12 @@ public class InseartHead {
 
 //        better version
 		while (fast != null && fast.next != null) {
-			if (fast == slow) {
-				return true;
-			}
+
 			fast = fast.next.next;
 			slow = slow.next;
+            if (fast == slow) {
+                return true;
+            }
 		}
 		return false;
 	}
@@ -266,8 +268,20 @@ public class InseartHead {
 		return null;
 	}
 
-	// --------------------> Odd Eve
-	// en Linked List <-------------------
+//   ------> Now using the Hashset <------
+    public ListNode detectCycle(ListNode head) {
+         HashSet<ListNode> set = new HashSet<>();
+         ListNode current = head;
+         while(current!=null){
+             if(set.contains(current)){
+                 return current;
+             }
+             current=current.next;
+         }
+            return null;
+    }
+
+	// --------------------> Odd Even Linked List <-------------------
 	public ListNode oddEvenList(ListNode head) {
 		if (head == null || head.next == null) {
 			return head;
@@ -389,33 +403,34 @@ public class InseartHead {
 			}
 			curr = curr.next;
 		}
-        if(list1!=null){
-            curr.next=list1;
-        }else{
-            curr.next=list2;
-        }
-        return temp.next;
+		if (list1 != null) {
+			curr.next = list1;
+		} else {
+			curr.next = list2;
+		}
+		return temp.next;
 	}
 
-    // -----------> Merge k sorted list <-----------------
+	// -----------> Merge k sorted list <-----------------
 
-    public ListNode mergeKLists(ListNode[] lists) {
-        if(lists.length==0 || lists ==null) return null;
+	public ListNode mergeKLists(ListNode[] lists) {
+		if (lists.length == 0 || lists == null)
+			return null;
 
-        while (lists.length > 1) {
+		while (lists.length > 1) {
 
-            List<ListNode> merged = new ArrayList<>();
-            for (int i = 0; i < lists.length; i += 2) {
-                ListNode l1 = lists[i];
-                ListNode l2 = i + 1 < lists.length ? lists[i + 1] : null;
-                merged.add(mergeTwoLists(l1, l2));
-            }
+			List<ListNode> merged = new ArrayList<>();
+			for (int i = 0; i < lists.length; i += 2) {
+				ListNode l1 = lists[i];
+				ListNode l2 = i + 1 < lists.length ? lists[i + 1] : null;
+				merged.add(mergeTwoLists(l1, l2));
+			}
 
-            //  we conveting the list to array of ListNode
-            lists = merged.toArray(new ListNode[0]);
-        }
-        return lists[0];
-    }
+			// we conveting the list to array of ListNode
+			lists = merged.toArray(new ListNode[0]);
+		}
+		return lists[0];
+	}
 
 	// --------------< Printing the elments line by line >------------------
 	public void printList(ListNode head) {

@@ -4,54 +4,56 @@ import java.util.Arrays;
 
 public class LongSubstring_Without_Repeat_Characters {
 
-    // ------------------------   brute force
-    public static int lengthOfLongestSubstring(String s) {
+	// ------------------------ brute force
+	public static int lengthOfLongestSubstring(String s) {
 
-        int n = s.length();
-        int maxLen = 0;
+		int n = s.length();
+		int maxLen = 0;
 
-        for (int i = 0; i < n; i++) {
-            int[] hash = new int[256];
-            Arrays.fill(hash, 0);
+		for (int i = 0; i < n; i++) {
+			int[] hash = new int[256];
+			Arrays.fill(hash, 0);
 
-            for (int j = i; j < n; j++) {
-                if (hash[s.charAt(j)] == 1) break;
-                hash[s.charAt(j)] = 1;
+			for (int j = i; j < n; j++) {
+				if (hash[s.charAt(j)] == 1)
+					break;
+				hash[s.charAt(j)] = 1;
 
-                int len = j - i + 1;
-                maxLen = Math.max(maxLen, len);
-            }
-        }
-        return maxLen;
-    }
+				int len = j - i + 1;
+				maxLen = Math.max(maxLen, len);
+			}
+		}
+		return maxLen;
+	}
 
 //  ------------------------------  Optmial solution
 
-    public static int lengthOfLongestSubstring2(String s) {
-        int n = s.length();
-        int HashLen = 256;
-        int[] hash = new int[HashLen];
-        Arrays.fill(hash, -1);
+	public static int lengthOfLongestSubstring2(String s) {
+		int n = s.length();
+		int HashLen = 256;
+		int[] hash = new int[HashLen];
+		Arrays.fill(hash, -1);
 
-        int l = 0, r = 0, maxLen = 0;
-        while (r < n) {
-            if (hash[s.charAt(r)] >= l) {
-                l =hash[s.charAt(r)] + 1;
-            }
+		int l = 0, r = 0, maxLen = 0;
+		while (r < n) {
+//            if the  hashtable contains the character and is it after the previous same character 
+			if (hash[s.charAt(r)] != -1 && hash[s.charAt(r)] >= l) {
+				l = hash[s.charAt(r)] + 1;
+			}
 
-            int len = r - l + 1;
-            maxLen = Math.max(len, maxLen);
+			int len = r - l + 1;
+			maxLen = Math.max(len, maxLen);
 
-            hash[s.charAt(r)] = r;
-            r++;
-        }
+			hash[s.charAt(r)] = r;
+			r++;
+		}
 
-        return maxLen;
-    }
+		return maxLen;
+	}
 
-    public static void main(String[] args) {
+	public static void main(String[] args) {
 
-        String s = "abcabcbb";
-        System.out.println("Result -> " + lengthOfLongestSubstring(s));
-    }
+		String s = "abcabcbb";
+		System.out.println("Result -> " + lengthOfLongestSubstring(s));
+	}
 }
