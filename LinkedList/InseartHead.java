@@ -412,7 +412,6 @@ public class InseartHead {
 	}
 
 	// -----------> Merge k sorted list <-----------------
-
 	public ListNode mergeKLists(ListNode[] lists) {
 		if (lists.length == 0 || lists == null)
 			return null;
